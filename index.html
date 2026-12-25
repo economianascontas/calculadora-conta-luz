@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Economia nas Contas — Sua conta de luz subiu de novo?</title>
+  <meta name="description" content="Calcule uma estimativa ilustrativa de economia na conta de luz e peça uma simulação. Sem obra, sem placa solar e sem promessa fechada: o valor real depende da sua fatura, perfil e região.">
+  <meta property="og:title" content="Economia nas Contas — Sua conta de luz subiu de novo?">
+  <meta property="og:description" content="Veja quanto uma redução na fatura pode representar em 12 meses e peça sua simulação.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Economia nas Contas, voltar ao início">
+      <span class="brand-mark" aria-hidden="true">⚡</span>
+      <span>Economia <strong>nas Contas</strong></span>
+    </a>
+    <a class="top-link" href="#calculadora">Calcular agora</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <p class="eyebrow">Conta de luz alta não é normal só porque virou rotina</p>
+      <h1>Sua conta subiu de novo — e você nem sabe por quê?</h1>
+      <p class="lead">Ar-condicionado ligado, geladeira trabalhando dobrado, comércio aberto o dia todo… e no fim do mês a fatura chega como um segundo aluguel.</p>
+      <p class="lead strong">Antes de aceitar esse valor como “é assim mesmo”, veja quanto uma redução pode significar em um ano.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#calculadora">Ver minha estimativa</a>
+        <a class="button ghost" href="https://economianascontas.blogspot.com/" target="_blank" rel="noopener">Ler guias de economia</a>
+      </div>
+      <ul class="trust-list" aria-label="Pontos importantes">
+        <li>Sem instalar placa solar</li>
+        <li>Sem obra no imóvel</li>
+        <li>Simulação antes de decidir</li>
+      </ul>
+    </section>
+
+    <section class="pain" aria-labelledby="dores-titulo">
+      <h2 id="dores-titulo">Isso parece com a sua realidade?</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🏪</span>
+          <h3>Comércio pequeno, margem apertada</h3>
+          <p>Freezer, ar-condicionado, iluminação e equipamentos ligados por horas. A energia consome o lucro antes mesmo de você fechar o caixa.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">❄️</span>
+          <h3>Casa com ar-condicionado</h3>
+          <p>Você liga para dormir melhor e passa o resto do mês com medo da fatura. Conforto não deveria virar culpa.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🧾</span>
+          <h3>Fatura que sobe sem explicação</h3>
+          <p>O consumo parece igual, mas o valor aumenta. Bandeira, tarifa, impostos e hábitos escondidos pesam — e quase ninguém revisa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="calculadora" class="calculator-section" aria-labelledby="calc-titulo">
+      <div class="calculator-copy">
+        <p class="eyebrow">Calculadora rápida</p>
+        <h2 id="calc-titulo">Quanto isso pode representar no seu ano?</h2>
+        <p>Informe o valor aproximado da sua fatura. Mostramos uma <strong>faixa ilustrativa</strong>, não uma promessa.</p>
+        <p class="note">O resultado real depende da sua fatura, perfil de consumo, distribuidora, região e das condições confirmadas na simulação.</p>
+      </div>
+
+      <form class="calculator" id="calculator-form" novalidate>
+        <label for="bill">Valor atual da fatura por mês</label>
+        <div class="money-field">
+          <span aria-hidden="true">R$</span>
+          <input id="bill" name="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 450,00" aria-describedby="bill-help bill-error">
+        </div>
+        <p id="bill-help" class="help">Use um mês comum, sem multa ou parcelamento antigo.</p>
+        <p id="bill-error" class="error" role="alert" hidden>Informe um valor válido, maior que zero.</p>
+
+        <fieldset>
+          <legend>Essa conta é de:</legend>
+          <div class="segmented">
+            <label>
+              <input type="radio" name="profile" value="casa" checked>
+              <span>🏠 Casa</span>
+            </label>
+            <label>
+              <input type="radio" name="profile" value="comercio">
+              <span>🏪 Comércio</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button class="button primary full" type="submit">Calcular minha estimativa</button>
+
+        <div id="result" class="result" hidden aria-live="polite">
+          <p class="result-label">Estimativa ilustrativa para <span id="result-profile">sua casa</span></p>
+          <div class="result-grid">
+            <div>
+              <span>Possível redução mensal</span>
+              <strong id="monthly-range">—</strong>
+            </div>
+            <div>
+              <span>Em 12 meses</span>
+              <strong id="yearly-range">—</strong>
+            </div>
+          </div>
+          <p id="result-message" class="result-message"></p>
+          <p class="disclaimer">Estimativa apenas para você visualizar a ordem de grandeza. Não é garantia de desconto nem de economia. A simulação com sua fatura é que confirma se compensa no seu caso.</p>
+          <!-- TROCAR AQUI: quando o WhatsApp oficial for confirmado, substituir o href abaixo por https://wa.me/55DDDNUMERO?text=Quero%20uma%20simula%C3%A7%C3%A3o%20da%20minha%20conta%20de%20luz -->
+          <a id="cta-result" class="button cta full" href="https://economianascontas.blogspot.com/" target="_blank" rel="noopener">Quero pedir minha simulação</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="steps" aria-labelledby="passos-titulo">
+      <h2 id="passos-titulo">O próximo passo é simples</h2>
+      <ol>
+        <li><strong>Separe sua fatura mais recente.</strong><span>É ela que mostra consumo, tarifa e perfil real.</span></li>
+        <li><strong>Peça a simulação.</strong><span>Sem compromisso de fechar só porque simulou.</span></li>
+        <li><strong>Compare com calma.</strong><span>Se não fizer sentido para você, não feche. Se fizer, você para de pagar no automático.</span></li>
+      </ol>
+      <!-- TROCAR AQUI: substituir pelo WhatsApp oficial quando confirmado. Não inventar número. -->
+      <a class="button primary" href="https://economianascontas.blogspot.com/" target="_blank" rel="noopener">Começar pelo site Economia nas Contas</a>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-titulo">
+      <h2 id="faq-titulo">Perguntas diretas</h2>
+      <details>
+        <summary>Preciso instalar placa solar?</summary>
+        <p>Na energia por assinatura, a proposta é diferente: você não instala placas no seu imóvel. As condições exatas são confirmadas na simulação.</p>
+      </details>
+      <details>
+        <summary>A calculadora garante que vou economizar esse valor?</summary>
+        <p>Não. Ela mostra uma faixa ilustrativa. O valor real pode ser menor, maior ou nem compensar, dependendo da fatura, do perfil e da região.</p>
+      </details>
+      <details>
+        <summary>Vale para comércio pequeno?</summary>
+        <p>Pode valer, principalmente quando a conta é alta todos os meses. Por isso a simulação precisa olhar a fatura real do comércio.</p>
+      </details>
+      <details>
+        <summary>Onde aprendo a revisar outras contas?</summary>
+        <p>No canal e no site Economia nas Contas há guias sobre fatura, ar-condicionado, geladeira, tarifas e custos fixos.</p>
+      </details>
+    </section>
+
+    <section class="final-cta">
+      <h2>Você já paga essa conta todo mês. A pergunta é: precisa continuar pagando do mesmo jeito?</h2>
+      <p>Faça a estimativa, peça a simulação e decida com número na mão — não no susto da próxima fatura.</p>
+      <div class="hero-actions center">
+        <a class="button primary" href="#calculadora">Calcular agora</a>
+        <a class="button ghost light" href="https://www.youtube.com/@GledsonSantanaEconomia" target="_blank" rel="noopener">Ver o canal no YouTube</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Economia nas Contas</strong> — conteúdo e simulação para revisar custos fixos sem promessa milagrosa.</p>
+    <p><a href="https://economianascontas.blogspot.com/" target="_blank" rel="noopener">Site</a> · <a href="https://www.youtube.com/@GledsonSantanaEconomia" target="_blank" rel="noopener">YouTube</a></p>
+    <p class="small">Estimativas ilustrativas. Condições, disponibilidade e economia real dependem de análise da fatura, perfil, distribuidora e região.</p>
+  </footer>
+
+  <script>
+"use strict";
+
+const form = document.querySelector("#calculator-form");
+const billInput = document.querySelector("#bill");
+const error = document.querySelector("#bill-error");
+const result = document.querySelector("#result");
+const resultProfile = document.querySelector("#result-profile");
+const monthlyRange = document.querySelector("#monthly-range");
+const yearlyRange = document.querySelector("#yearly-range");
+const resultMessage = document.querySelector("#result-message");
+
+const currency = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0
+});
+
+function parseMoney(value) {
+  const cleaned = String(value)
+    .replace(/[^\d,.-]/g, "")
+    .replace(/\.(?=\d{3}(?:\D|$))/g, "")
+    .replace(",", ".");
+
+  return Number.parseFloat(cleaned);
+}
+
+function formatRange(min, max) {
+  return `${currency.format(min)} a ${currency.format(max)}`;
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const bill = parseMoney(billInput.value);
+  const profile = new FormData(form).get("profile");
+
+  if (!Number.isFinite(bill) || bill <= 0) {
+    error.hidden = false;
+    result.hidden = true;
+    billInput.setAttribute("aria-invalid", "true");
+    billInput.focus();
+    return;
+  }
+
+  error.hidden = true;
+  billInput.removeAttribute("aria-invalid");
+
+  // Faixas apenas ilustrativas para visualização. Não são promessa,
+  // percentual fechado nem garantia de economia.
+  const range = profile === "comercio"
+    ? { min: 0.08, max: 0.18 }
+    : { min: 0.06, max: 0.15 };
+
+  const monthlyMin = bill * range.min;
+  const monthlyMax = bill * range.max;
+  const yearlyMin = monthlyMin * 12;
+  const yearlyMax = monthlyMax * 12;
+
+  resultProfile.textContent = profile === "comercio" ? "seu comércio" : "sua casa";
+  monthlyRange.textContent = formatRange(monthlyMin, monthlyMax);
+  yearlyRange.textContent = formatRange(yearlyMin, yearlyMax);
+  resultMessage.textContent = profile === "comercio"
+    ? `Numa fatura de ${currency.format(bill)}, mesmo uma redução parcial pode virar fôlego no caixa ao longo do ano. A simulação confirma o número real.`
+    : `Numa fatura de ${currency.format(bill)}, essa faixa mostra por que vale revisar antes da próxima conta chegar. A simulação confirma o número real.`;
+
+  result.hidden = false;
+  result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+billInput.addEventListener("input", () => {
+  if (!error.hidden) error.hidden = true;
+  billInput.removeAttribute("aria-invalid");
+});
+
+</script>
+</body>
+</html>
